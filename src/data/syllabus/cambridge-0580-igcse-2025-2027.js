@@ -8,6 +8,7 @@
 const ROUTE_ID = 'cie-0580-igcse-mathematics'
 const SYLLABUS_VERSION = '2025-2027'
 const OFFICIAL_URL = 'https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf'
+const SOURCE_SHA256 = '627f8e5dab21605f95b9aceec4a2dcdddf91dce5767d6938d647b38041c6d363'
 
 export const CAMBRIDGE_0580_SYLLABUS_SOURCE = Object.freeze({
   board: 'Cambridge International',
@@ -24,19 +25,20 @@ export const CAMBRIDGE_0580_SYLLABUS_SOURCE = Object.freeze({
   ]),
 })
 
-function point(topicId, sectionCode, officialText) {
+function point(topicId, sectionCode, officialText, evidence) {
   return Object.freeze({
     id: `math-0580-point-${sectionCode.replace('.', '-')}`,
     topicId,
     sectionCode,
     outcomeNumber: 1,
     officialText,
+    ...evidence,
   })
 }
 
 function topic(code, name, order, officialPage, sections) {
   const id = `0580-igcse-topic-${String(code).padStart(2, '0')}`
-  const points = sections.map(([sectionCode, officialText]) => point(id, sectionCode, officialText))
+  const points = sections.map(([sectionCode, officialText, evidence]) => point(id, sectionCode, officialText, evidence))
   return Object.freeze({
     id,
     routeId: ROUTE_ID,
@@ -108,6 +110,14 @@ export const CAMBRIDGE_0580_IGCSE_TOPICS = Object.freeze([
   ]),
   topic(7, 'Transformations and vectors', 7, 28, [
     ['C7.1', 'Transformations'],
+    ['E7.1', '3 Enlargement of a shape from a centre by a scale factor. 4 Translation of a shape by a vector.', Object.freeze({
+      officialPage: 53,
+      officialNotes: 'Positive, fractional and negative scale factors may be used.',
+      officialUrl: OFFICIAL_URL,
+      sourceSha256: SOURCE_SHA256,
+      syllabusVersion: SYLLABUS_VERSION,
+      track: 'extended',
+    })],
   ]),
   topic(8, 'Probability', 8, 29, [
     ['C8.1', 'Introduction to probability'],

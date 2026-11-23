@@ -5,6 +5,23 @@
  */
 
 const officialUrl = 'https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf'
+const sourceSha256 = '7d5412763f74834a441e45f4b0f983d163d6fc7511568a8c63bdf830ec8508a8'
+
+// The official section numbers differ from the site's legacy chapter order.
+function sourcedPoint(chapter, sectionCode, officialPage, officialText) {
+  const outcomeNumber = Number(sectionCode.split('.')[1])
+  return Object.freeze({
+    id: `math-0606-point-${chapter}-${String(outcomeNumber).padStart(2, '0')}`,
+    topicId: `math-0606-${chapter}`,
+    sectionCode,
+    outcomeNumber,
+    officialPage,
+    officialText,
+    officialUrl,
+    sourceSha256,
+    syllabusVersion: '2025-2027',
+  })
+}
 
 const topicDefinitions = [
   ['math-0606-functions', '1', 'Functions'],
@@ -42,6 +59,12 @@ export const CAMBRIDGE_0606_IGCSE_SYLLABUS = Object.freeze({
     points: Object.freeze([]),
   }))),
   points: Object.freeze([
+    sourcedPoint('factors', '3.1', 13, 'Know and use the remainder and factor theorems.'),
+    sourcedPoint('simultaneous', '5.1', 14, 'Solve simultaneous equations in two unknowns by elimination or substitution.'),
+    sourcedPoint('circular-measure', '9.1', 16, 'Solve problems involving the arc length and sector area of a circle, including knowledge and use of radian measure.'),
+    sourcedPoint('permutations', '11.1', 17, 'Recognise the difference between permutations and combinations and know when each should be used.'),
+    sourcedPoint('permutations', '11.2', 17, 'Know and use the notation n! and the expressions for permutations and combinations of n items taken r at a time.'),
+    sourcedPoint('permutations', '11.3', 17, 'Solve problems on arrangement and selection using permutations or combinations.'),
     Object.freeze({
       id: 'math-0606-point-equations-01',
       topicId: 'math-0606-equations',

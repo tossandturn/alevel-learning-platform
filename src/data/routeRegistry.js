@@ -22,6 +22,7 @@ import { attach9700AsMammalTransport } from './syllabus/biology-9700-as-mammal-t
 import { attach9700AsGasExchange } from './syllabus/biology-9700-as-gas-exchange-bridge.js'
 import { attach9700AsInfectiousDiseases } from './syllabus/biology-9700-as-infectious-diseases-bridge.js'
 import { attach9700AsImmunity } from './syllabus/biology-9700-as-immunity-bridge.js'
+import { attach9700AsPlantTransport } from './syllabus/biology-9700-as-plant-transport-bridge.js'
 
 export const LEGACY_UNSCOPED_ROUTE_ID = 'legacy-unscoped'
 
@@ -143,7 +144,7 @@ function cieRoute({ routeId, qualification, stage, subject, subjectId, code, pap
         ...scope,
         notes: Object.freeze(Array.isArray(scope.notes) ? [...scope.notes] : []),
       }))),
-      topics: Object.freeze(sourceBackedTopics),
+      topics: Object.freeze(attach9700AsPlantTransport(routeId, sourceBackedTopics)),
     }),
   })
 }

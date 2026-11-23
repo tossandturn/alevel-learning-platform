@@ -157,6 +157,7 @@ const enzymes9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700
 const cellMembranes9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-04')
 const mitoticCellCycle9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-05')
 const nucleicAcids9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-06')
+const plantTransport9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-07')
 const mammalTransport9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-08')
 const gasExchange9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-09')
 const infectiousDiseases9700 = route9700.syllabus.topics.find((topic) => topic.id === '9700-as-topic-10')
@@ -183,12 +184,11 @@ assert.ok(infectiousDiseases9700.points.every((point) => point.id.startsWith('bi
 assert.equal(immunity9700.points.length, 10, 'only the source-reviewed current immunity catalog may populate its route topic')
 assert.ok(immunity9700.points.every((point) => point.id.startsWith('biology-9700-2025-11-') && point.topicId === immunity9700.id))
 assert.equal(new Set([...cellStructure9700.points, ...biologicalMolecules9700.points, ...enzymes9700.points, ...cellMembranes9700.points, ...mitoticCellCycle9700.points, ...nucleicAcids9700.points, ...mammalTransport9700.points, ...gasExchange9700.points, ...infectiousDiseases9700.points, ...immunity9700.points].map((point) => point.id)).size, 113, 'chapter 1, 2, 3, 4, 5, 6, 8, 9, 10 and 11 source point IDs must remain disjoint')
-assert.ok(
-  route9700.syllabus.topics
-    .filter((topic) => topic !== cellStructure9700 && topic !== biologicalMolecules9700 && topic !== enzymes9700 && topic !== cellMembranes9700 && topic !== mitoticCellCycle9700 && topic !== nucleicAcids9700 && topic !== mammalTransport9700 && topic !== gasExchange9700 && topic !== infectiousDiseases9700 && topic !== immunity9700)
-    .every((topic) => !topic.points?.length),
-  'the partial source catalogs must preserve the other 2 AS Biology topics',
-)
+assert.deepEqual(plantTransport9700.points.map((point) => point.id),
+  ['biology-9700-2025-7-1-04', 'biology-9700-2025-7-2-03'])
+assert.equal(new Set(route9700.syllabus.topics.flatMap((topic) => topic.points || []).map((point) => point.id)).size, 115)
+assert.deepEqual(route9700.syllabus.topics.filter((topic) => !topic.points?.length).map((topic) => topic.id),
+  ['9700-as-topic-12'], 'the AS practical chapter must retain its existing taxonomy')
 const route9701 = routeById('cie-9701-as-chemistry')
 assert.equal(route9701.syllabus.version, '2025-2027')
 assert.ok(route9701.syllabus.topics.every((topic) => !topic.points?.length), 'future-version Chemistry points must not enter the current placeholder route')
