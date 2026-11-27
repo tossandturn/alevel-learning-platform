@@ -8,6 +8,7 @@ import {
 } from '../scripts/ai-pdf-ingestion/contract.mjs'
 import { routeById } from '../src/data/routeRegistry.js'
 import { getExamPaperProfile } from '../src/data/examStructure.js'
+import { CAMBRIDGE_9701_2022_2024_POINT_ROWS } from '../src/data/syllabus/chemistry-9701-2022-2024-outcomes.generated.js'
 import { STEM_AI_PART_EVIDENCE_BINDING_SCHEMA_VERSION } from '../src/lib/sourceContentContract.js'
 import { syllabusPracticeComponentsForRoute } from '../src/lib/syllabusPracticeRoutes.js'
 import { registerAiStudyObjectiveKey, aiStudyObjectiveKey } from './aiStudyObjectiveKeys.js'
@@ -139,6 +140,7 @@ function runtimeRouteConfig(routeId) {
   const components = syllabusPracticeComponentsForRoute(route?.routeId)
   if (!route || !components?.length) return null
   const topics = route.syllabus?.topics || []
+  const points = topics.flatMap((topic) => topic.points || [])
   return Object.freeze({
     route,
     routeId: route.routeId,
@@ -147,7 +149,8 @@ function runtimeRouteConfig(routeId) {
     components,
     topicIds: new Set(topics.map((topic) => String(topic.id || '').trim()).filter(Boolean)),
     topicsById: new Map(topics.map((topic) => [String(topic.id || '').trim(), topic]).filter(([id]) => id)),
-    pointIds: new Set(topics.flatMap((topic) => topic.points || []).map((point) => String(point.id || '').trim()).filter(Boolean)),
+    pointIds: new Set(points.map((point) => String(point.id || '').trim()).filter(Boolean)),
+    pointsById: new Map(points.map((point) => [String(point.id || '').trim(), point]).filter(([id]) => id)),
     specificationId: `cambridge-${route.subjectCode}-${route.syllabus?.version || 'current'}`,
   })
 }
@@ -277,6 +280,96 @@ function sameIdList(left, right) {
   const leftIds = normalizedIdList(left)
   const rightIds = normalizedIdList(right)
   return leftIds.length === rightIds.length && leftIds.every((id, index) => id === rightIds[index])
+}
+
+function sameIdSet(left, right) {
+  return JSON.stringify([...normalizedIdList(left)].sort()) === JSON.stringify([...normalizedIdList(right)].sort())
+}
+
+const trusted9701SyllabusSources = new Map([
+  ['2022-2024', 'c6d803d262e131e01982622c7f05a829fcac926cccbe48640991410665394eba'],
+  ['2025-2027', '67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55'],
+])
+const historical9701PointsByVersion = new Map([
+  ['2022-2024', new Map(CAMBRIDGE_9701_2022_2024_POINT_ROWS
+    .filter((point) => point.sourceTextIntegrity === 'structurally-extracted')
+    .map((point) => [point.sourceOutcomeRef, point]))],
+])
+
+function normalized9701BindingScope(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !Array.isArray(value.outcomes)) return null
+  const years = asText(value.years)
+  const sha256 = normalizedHash(value.sha256)
+  if (!trusted9701SyllabusSources.has(years) || sha256 !== trusted9701SyllabusSources.get(years)) return null
+  const outcomes = value.outcomes.map((outcome) => ({
+    reference: asText(outcome?.reference),
+    physicalPage: Number(outcome?.physicalPage),
+  })).sort((left, right) => left.reference.localeCompare(right.reference) || left.physicalPage - right.physicalPage)
+  if (!outcomes.length
+    || outcomes.some((outcome) => !/^\d+\.\d+\.\d+(?:\([a-z]\))?(?:\([ivx]+\))?$/.test(outcome.reference)
+      || !Number.isInteger(outcome.physicalPage) || outcome.physicalPage < 1)
+    || new Set(outcomes.map((outcome) => `${outcome.reference}:${outcome.physicalPage}`)).size !== outcomes.length) return null
+  return Object.freeze({ years, sha256, outcomes: Object.freeze(outcomes) })
+}
+
+function same9701BindingScope(left, right) {
+  return Boolean(left && right && JSON.stringify(left) === JSON.stringify(right))
+}
+
+function current9701LearningScope(points) {
+  if (!points.length) return null
+  const versions = new Set(points.map((point) => asText(point?.syllabusVersion)))
+  const sourceHashes = new Set(points.map((point) => normalizedHash(point?.sourceSha256)))
+  if (versions.size !== 1 || sourceHashes.size !== 1 || ![...versions][0] || ![...sourceHashes][0]) return null
+  const outcomes = points.map((point) => ({
+    reference: asText(point?.sourceOutcomeRef),
+    physicalPage: Number(point?.officialPage),
+  })).sort((left, right) => left.reference.localeCompare(right.reference) || left.physicalPage - right.physicalPage)
+  if (outcomes.some((outcome) => !outcome.reference || !Number.isInteger(outcome.physicalPage) || outcome.physicalPage < 1)) return null
+  return Object.freeze({ years: [...versions][0], sha256: [...sourceHashes][0], outcomes: Object.freeze(outcomes) })
+}
+
+function validHistorical9701ExamScope(scope, currentPoints) {
+  const catalog = historical9701PointsByVersion.get(scope?.years)
+  if (!catalog) return false
+  const expectedOutcomes = currentPoints.map((currentPoint) => {
+    const historicalPoint = catalog.get(currentPoint?.sourceOutcomeRef)
+    return historicalPoint && historicalPoint.topicId === currentPoint.topicId
+      ? { reference: historicalPoint.sourceOutcomeRef, physicalPage: historicalPoint.officialPage }
+      : null
+  })
+  if (expectedOutcomes.some((outcome) => !outcome)) return false
+  expectedOutcomes.sort((left, right) => left.reference.localeCompare(right.reference) || left.physicalPage - right.physicalPage)
+  return JSON.stringify(scope.outcomes) === JSON.stringify(expectedOutcomes)
+}
+
+function provisional9701PointUseAccepted({ artifact, candidate, verification, routeConfig, syllabusPointIds }) {
+  const points = syllabusPointIds.map((pointId) => routeConfig?.pointsById?.get(pointId))
+  if (routeConfig?.subjectCode !== '9701') return true
+  if (!syllabusPointIds.length || points.some((point) => !point)) return false
+  const candidateBinding = candidate?.syllabusSourceBinding
+  const verificationBinding = verification?.syllabusSourceBinding
+  const exam = normalized9701BindingScope(candidateBinding?.exam)
+  const learning = normalized9701BindingScope(candidateBinding?.learning)
+  const expectedLearning = current9701LearningScope(points)
+  const independentExam = normalized9701BindingScope(artifact?.independentReview?.result?.examSyllabusBinding)
+  const independentLearning = normalized9701BindingScope(artifact?.independentReview?.result?.learningSyllabusBinding)
+  const historicalExam = exam?.years !== expectedLearning?.years || exam?.sha256 !== expectedLearning?.sha256
+  return points.every(Boolean)
+    && artifact?.studentRelease?.review?.method === 'single-model-plus-independent-source-review'
+    && hasValidAiStudentStudyRelease(artifact)
+    && artifact?.sourceReview?.confirmations?.topicMappingConfirmed === true
+    && artifact?.independentReview?.result?.decision === 'accept'
+    && sameIdSet(artifact.independentReview.result.syllabusPointIds, syllabusPointIds)
+    && JSON.stringify(candidateBinding) === JSON.stringify(verificationBinding)
+    && same9701BindingScope(learning, expectedLearning)
+    && (historicalExam
+      ? validHistorical9701ExamScope(exam, points)
+        && same9701BindingScope(exam, independentExam)
+        && same9701BindingScope(learning, independentLearning)
+      : same9701BindingScope(exam, expectedLearning)
+        && (!artifact.independentReview.result.examSyllabusBinding || same9701BindingScope(exam, independentExam))
+        && (!artifact.independentReview.result.learningSyllabusBinding || same9701BindingScope(learning, independentLearning)))
 }
 
 function regionKey(region) {
@@ -417,6 +510,13 @@ function questionFromArtifact(artifact, candidate, verification, metadata, route
     || candidateSecondaryTopicIds.includes(topicId)
     || taggedTopics.some((topic) => !topic)
     || !candidateSyllabusPointIds.every((pointId) => taggedPointIds.has(pointId))
+    || !provisional9701PointUseAccepted({
+      artifact,
+      candidate,
+      verification,
+      routeConfig,
+      syllabusPointIds: candidateSyllabusPointIds,
+    })
     || !regions?.length
     || !markSchemeEvidence?.length
     || !renderDpi

@@ -220,22 +220,33 @@ const reviewed9701Points = new Map([
   ]],
 ])
 for (const topic of route9701.syllabus.topics) {
-  const expected = reviewed9701Points.get(topic.id) || []
-  assert.deepEqual((topic.points || []).map((point) => (
-    [point.id, point.sourceOutcomeRef, point.officialPage, point.officialText]
-  )), expected, `${topic.id} must expose exactly its source-reviewed outcome identity and locator`)
+  assert.ok(topic.points?.length, `${topic.id} must expose its current official outcome catalog`)
   assert.ok((topic.points || []).every((point) => (
     point.topicId === topic.id
     && point.id.startsWith('chemistry-9701-2025-')
     && point.syllabusVersion === '2025-2027'
     && point.sourceSha256 === '67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55'
     && point.officialUrl === 'https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf'
-    && point.sourceTextKind === 'outcome-summary'
-  )), `${topic.id} reviewed outcomes must remain bound to the pinned official source`)
+    && ['reference-only-provisional', 'outcome-summary'].includes(point.sourceTextKind)
+    && point.sourceTextIntegrity === 'structurally-extracted'
+    && ['provisional-reference-only-point-use-review-required', 'reviewed-summary-point-use-review-required'].includes(point.catalogStatus)
+  )), `${topic.id} current outcomes must remain bound to the pinned official source and point-use review gate`)
 }
-assert.equal([...reviewed9701Points.keys()].reduce((sum, topicId) => (
-  sum + route9701.syllabus.topics.find((topic) => topic.id === topicId).points.length
-), 0), 14)
+for (const [topicId, expected] of reviewed9701Points) {
+  const topic = route9701.syllabus.topics.find((entry) => entry.id === topicId)
+  for (const row of expected) {
+    const point = topic.points.find((entry) => entry.id === row[0])
+    assert.ok(point, `${row[0]} must remain registered`)
+    assert.deepEqual(
+      [point.id, point.sourceOutcomeRef, point.officialPage, point.officialText, point.sourceTextKind],
+      [...row, 'outcome-summary'],
+      `${row[0]} must preserve the first reviewed batch identity`,
+    )
+  }
+}
+assert.equal(route9701.syllabus.topics.reduce((sum, topic) => sum + topic.points.length, 0), 268)
+const route9701A2 = routeById('cie-9701-a2-chemistry')
+assert.equal(route9701A2.syllabus.topics.reduce((sum, topic) => sum + topic.points.length, 0), 223)
 
 const a2Route = routeById('cie-9702-a2-physics')
 const a2Primary = a2Route.syllabus.topics.find((topic) => topic.id === 'physics-9702-topic-13')

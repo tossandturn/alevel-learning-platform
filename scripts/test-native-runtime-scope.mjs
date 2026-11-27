@@ -28,7 +28,7 @@ try{
  assert.equal(SYLLABUS_PRACTICE_ROUTE_IDS.length,22)
  for(const [route,component]of [['cie-9702-a2-physics',4],['cie-0610-igcse-biology',4],['cie-9700-a2-biology',4],['cie-9701-as-chemistry',2],['cie-9708-a2-economics',4]]){
   assert.ok(syllabusPracticeComponentsForRoute(route).includes(component))
-  for(const year of [2017,2025])assert.equal(load(fixture(route,year,component)).length,1,route+' '+year)
+  for(const year of [2017,2025])assert.equal(load(fixture(route,year,component)).length,route==='cie-9701-as-chemistry'?0:1,route+' '+year)
   assert.equal(load(fixture(route,2016,component)).length,0);assert.equal(load(fixture(route,2026,component)).length,0)
  }
  for(const [route,component]of [['cie-9702-a2-physics',5],['cie-9700-as-biology',3],['cie-0610-igcse-biology',6],['cie-9709-as-p1-p5',7]])assert.equal(load(fixture(route,2025,component)).length,0,'practical/P7 exclusions remain')

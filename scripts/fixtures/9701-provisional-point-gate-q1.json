@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "ai-pdf-ingestion.v1",
+  "artifactId": "sha256:abbd121231db431ed891e5a31c8a66603a152d1fbaeba683b85c67c87eb3e6e3",
+  "paperId": "cie-9701-9701_s25_qp_12",
+  "subject": "9701",
+  "stage": "AS",
+  "syllabusRouteId": "cie-9701-as-chemistry",
+  "status": "ai-verified",
+  "storageMode": "coordinate-only",
+  "source": {
+    "questionPdfRelativePath": "9701/9701_s25_qp_12.pdf",
+    "markSchemePdfRelativePath": "9701/9701_s25_ms_12.pdf",
+    "questionPdfSha256": "4310891b9eb2c98c7667e215bc1623c8a8893fe1b3503791198c17f8098326db",
+    "markSchemePdfSha256": "316a3ba5f3dc05dd6d8c9180beacbc15aa97d614bdae0a29aefbfb72b6fe1ccf",
+    "pageSizes": {
+      "2": {
+        "width": 1488,
+        "height": 2105
+      }
+    },
+    "markSchemePageSizes": {
+      "2": {
+        "width": 1489,
+        "height": 2105
+      }
+    },
+    "pageImageHashes": {
+      "2": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e"
+    },
+    "markSchemePageHashes": {
+      "2": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b"
+    },
+    "renderDpi": 180,
+    "rightsStatus": "unverified-restricted",
+    "accessPolicyId": "personal-study-restricted-v1"
+  },
+  "candidate": {
+    "questions": [
+      {
+        "questionNumber": "1",
+        "sourceQuestionId": "cie-9701-9701_s25_qp_12:q1",
+        "questionStartPage": 2,
+        "partEvidenceSchemaVersion": "stem-ai-part-evidence-binding.v2",
+        "regions": [
+          {
+            "page": 2,
+            "pageImageSha256": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e",
+            "x0": 0.0739247311827957,
+            "y0": 0.0688836104513064,
+            "x1": 0.7728494623655914,
+            "y1": 0.28978622327790976,
+            "partLabels": [
+              "main"
+            ]
+          }
+        ],
+        "diagramRegions": [],
+        "tableRegions": [],
+        "markSchemeEvidence": [
+          {
+            "page": 2,
+            "pageImageSha256": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b",
+            "x0": 0.07924781732706515,
+            "y0": 0.10308788598574822,
+            "x1": 0.9214237743451981,
+            "y1": 0.13254156769596198,
+            "partLabels": [
+              "main"
+            ],
+            "marks": 1
+          }
+        ],
+        "syllabusSourceBinding": {
+          "exam": {
+            "years": "2025-2027",
+            "sha256": "67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55",
+            "outcomes": [
+              {
+                "reference": "4.2.1(c)",
+                "physicalPage": 22
+              },
+              {
+                "reference": "4.2.2",
+                "physicalPage": 22
+              },
+              {
+                "reference": "3.6.1(a)",
+                "physicalPage": 21
+              }
+            ]
+          },
+          "learning": {
+            "years": "2025-2027",
+            "sha256": "67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55",
+            "outcomes": [
+              {
+                "reference": "4.2.1(c)",
+                "physicalPage": 22
+              },
+              {
+                "reference": "4.2.2",
+                "physicalPage": 22
+              },
+              {
+                "reference": "3.6.1(a)",
+                "physicalPage": 21
+              }
+            ]
+          }
+        },
+        "tags": {
+          "primaryTopicId": "9701-as-topic-04-states-of-matter",
+          "secondaryTopicIds": [
+            "9701-as-topic-03-bonding"
+          ],
+          "syllabusPointIds": [
+            "chemistry-9701-2025-4-2-01-c",
+            "chemistry-9701-2025-4-2-02",
+            "chemistry-9701-2025-3-6-01-a"
+          ]
+        },
+        "parts": [
+          {
+            "label": "main",
+            "marks": 1,
+            "partPageBinding": {
+              "schemaVersion": "reviewed-part-page-binding-v1",
+              "questionPage": 2,
+              "markSchemePage": 2
+            },
+            "answerKey": "A",
+            "ocrText": "Choose the correct option in the original question.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerArea": {
+              "type": "multiple-choice",
+              "input": "choice"
+            }
+          }
+        ],
+        "totalMarks": 1
+      }
+    ]
+  },
+  "verification": {
+    "questions": [
+      {
+        "questionNumber": "1",
+        "sourceQuestionId": "cie-9701-9701_s25_qp_12:q1",
+        "questionStartPage": 2,
+        "partEvidenceSchemaVersion": "stem-ai-part-evidence-binding.v2",
+        "regions": [
+          {
+            "page": 2,
+            "pageImageSha256": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e",
+            "x0": 0.0739247311827957,
+            "y0": 0.0688836104513064,
+            "x1": 0.7728494623655914,
+            "y1": 0.28978622327790976,
+            "partLabels": [
+              "main"
+            ]
+          }
+        ],
+        "diagramRegions": [],
+        "tableRegions": [],
+        "markSchemeEvidence": [
+          {
+            "page": 2,
+            "pageImageSha256": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b",
+            "x0": 0.07924781732706515,
+            "y0": 0.10308788598574822,
+            "x1": 0.9214237743451981,
+            "y1": 0.13254156769596198,
+            "partLabels": [
+              "main"
+            ],
+            "marks": 1
+          }
+        ],
+        "syllabusSourceBinding": {
+          "exam": {
+            "years": "2025-2027",
+            "sha256": "67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55",
+            "outcomes": [
+              {
+                "reference": "4.2.1(c)",
+                "physicalPage": 22
+              },
+              {
+                "reference": "4.2.2",
+                "physicalPage": 22
+              },
+              {
+                "reference": "3.6.1(a)",
+                "physicalPage": 21
+              }
+            ]
+          },
+          "learning": {
+            "years": "2025-2027",
+            "sha256": "67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55",
+            "outcomes": [
+              {
+                "reference": "4.2.1(c)",
+                "physicalPage": 22
+              },
+              {
+                "reference": "4.2.2",
+                "physicalPage": 22
+              },
+              {
+                "reference": "3.6.1(a)",
+                "physicalPage": 21
+              }
+            ]
+          }
+        },
+        "tags": {
+          "primaryTopicId": "9701-as-topic-04-states-of-matter",
+          "secondaryTopicIds": [
+            "9701-as-topic-03-bonding"
+          ],
+          "syllabusPointIds": [
+            "chemistry-9701-2025-4-2-01-c",
+            "chemistry-9701-2025-4-2-02",
+            "chemistry-9701-2025-3-6-01-a"
+          ]
+        },
+        "pages": [
+          2
+        ],
+        "parts": [
+          {
+            "label": "main",
+            "marks": 1,
+            "partPageBinding": {
+              "schemaVersion": "reviewed-part-page-binding-v1",
+              "questionPage": 2,
+              "markSchemePage": 2
+            },
+            "answerKey": "A"
+          }
+        ],
+        "diagramRegionCount": 0
+      }
+    ]
+  },
+  "studentStudyEligible": true,
+  "formalProgressEligible": false,
+  "sourceReview": {
+    "schemaVersion": "ai-source-semantic-review.v1",
+    "decision": "accept",
+    "provider": "custom",
+    "model": "gpt-6.2-sol",
+    "reviewedAt": "2026-11-23T15:31:49.667Z",
+    "reviewNote": "Exact original QP/MS crop and syllabus binding confirmed for cie-9701-9701_s25_qp_12:q1.",
+    "confirmations": {
+      "sourceBindingConfirmed": true,
+      "wholeQuestionConfirmed": true,
+      "partStructureConfirmed": true,
+      "marksConfirmed": true,
+      "markSchemeEvidenceConfirmed": true,
+      "topicMappingConfirmed": true
+    },
+    "inputSha256": "3ce7973d6bb03cff08e413c5b79ec37a2b43aa1128389487c557e376fbdcd5c7",
+    "evidence": [
+      {
+        "document": "qp",
+        "page": 2,
+        "pageImageSha256": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e"
+      },
+      {
+        "document": "ms",
+        "page": 2,
+        "pageImageSha256": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b"
+      }
+    ]
+  },
+  "independentReview": {
+    "schemaVersion": "ai-independent-source-review.v1",
+    "decision": "accept",
+    "provider": "custom",
+    "model": "gpt-5.6-sol",
+    "reviewedAt": "2026-11-23T23:32:56.314+08:00",
+    "inputSha256": "3ce7973d6bb03cff08e413c5b79ec37a2b43aa1128389487c557e376fbdcd5c7",
+    "sourceQuestionId": "cie-9701-9701_s25_qp_12:q1",
+    "evidence": {
+      "questionPdfSha256": "4310891b9eb2c98c7667e215bc1623c8a8893fe1b3503791198c17f8098326db",
+      "markSchemePdfSha256": "316a3ba5f3dc05dd6d8c9180beacbc15aa97d614bdae0a29aefbfb72b6fe1ccf",
+      "qpCropSha256": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e",
+      "msCropSha256": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b"
+    },
+    "result": {
+      "sourceQuestionId": "cie-9701-9701_s25_qp_12:q1",
+      "questionNumber": "1",
+      "paperId": "cie-9701-9701_s25_qp_12",
+      "decision": "accept",
+      "artifactSha256": "bdc88fe6c73af737592af6256166b847012d27f4aab75031aed368b38cd77b29",
+      "inputSha256": "3ce7973d6bb03cff08e413c5b79ec37a2b43aa1128389487c557e376fbdcd5c7",
+      "reasoning": "The complete one-mark item and options A-D are visible. Statement 1 is true because giant covalent SiO2 has a much higher melting point than molecular SO2; statement 2 is true because NH3 forms hydrogen bonds while PH3 does not. Therefore A is independently derived and matches the MS. The mapped 4.2.1(c), 4.2.2 and 3.6.1(a) syllabus outcomes directly cover the structures, physical-property comparison and hydrogen bonding. No external reference is required.",
+      "questionIdentityConfirmed": true,
+      "wholeQuestionConfirmed": true,
+      "optionLabels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "independentDerivedAnswer": "A",
+      "markSchemeAnswer": "A",
+      "marks": 1,
+      "diagramRegionCount": 0,
+      "primaryTopicId": "9701-as-topic-04-states-of-matter",
+      "syllabusPointIds": [
+        "chemistry-9701-2025-4-2-01-c",
+        "chemistry-9701-2025-4-2-02",
+        "chemistry-9701-2025-3-6-01-a"
+      ],
+      "disagreementReasons": [],
+      "evidence": {
+        "questionPdfSha256": "4310891b9eb2c98c7667e215bc1623c8a8893fe1b3503791198c17f8098326db",
+        "markSchemePdfSha256": "316a3ba5f3dc05dd6d8c9180beacbc15aa97d614bdae0a29aefbfb72b6fe1ccf",
+        "qpCropSha256": "c014478045b4de6445a68d3a938337ccfe2241e07b5e4d01c01610f4cebc116e",
+        "msCropSha256": "348421b48072bbcaaa25a697b6b336b9b4ecbbba5e60a43b3122506a265e526b"
+      },
+      "confirmations": {
+        "sourceBindingConfirmed": true,
+        "wholeQuestionConfirmed": true,
+        "partStructureConfirmed": true,
+        "marksConfirmed": true,
+        "markSchemeEvidenceConfirmed": true,
+        "topicMappingConfirmed": true
+      }
+    },
+    "bindingSha256": "8c15f363df4b24381856167397f2cfbf32be3e0c5e976b33ebf06783a5e02c5c"
+  },
+  "studentRelease": {
+    "schemaVersion": "ai-student-study-release.v1",
+    "status": "released",
+    "artifactId": "sha256:abbd121231db431ed891e5a31c8a66603a152d1fbaeba683b85c67c87eb3e6e3",
+    "routeId": "cie-9701-as-chemistry",
+    "authority": "ai-provisional",
+    "qualityFlag": "aicheck",
+    "postReleaseReview": "manual",
+    "studentStudyEligible": true,
+    "formalProgressEligible": false,
+    "sourceBinding": {
+      "questionPdfSha256": "4310891b9eb2c98c7667e215bc1623c8a8893fe1b3503791198c17f8098326db",
+      "markSchemePdfSha256": "316a3ba5f3dc05dd6d8c9180beacbc15aa97d614bdae0a29aefbfb72b6fe1ccf"
+    },
+    "contentBinding": {
+      "algorithm": "sha256",
+      "sha256": "58ebe2ef4be6ce7a5496e3e58054760ac29062c69e148d59a993ff8c20532b74"
+    },
+    "review": {
+      "extractionSchemaName": "ai_pdf_question_extraction_v1",
+      "verificationSchemaName": "ai_pdf_question_verification_v1",
+      "independentPassCount": 2,
+      "method": "single-model-plus-independent-source-review",
+      "reviewerProvider": "custom",
+      "reviewerModel": "gpt-6.2-sol",
+      "independentVerifierProvider": "custom",
+      "independentVerifierModel": "gpt-5.6-sol"
+    }
+  }
+}

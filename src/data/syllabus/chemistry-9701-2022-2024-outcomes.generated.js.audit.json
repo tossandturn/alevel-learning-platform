@@ -1,0 +1,1863 @@
+{
+  "schemaVersion": "cambridge-9701-2022-2024-outcome-extraction-audit.v1",
+  "status": "PROVISIONAL_STRUCTURAL_EXTRACTION_REQUIRES_POINT_USE_REVIEW",
+  "assurance": "PDF.js structural extraction only. Every released question must carry a separately bound point-use review; generated prose is not student-facing source truth.",
+  "sourceSha256": "c6d803d262e131e01982622c7f05a829fcac926cccbe48640991410665394eba",
+  "syllabusVersion": "2022-2024",
+  "machineTextSha256": "439b2d66d4363625faa1264269856fda9a82b49f3f479a54aeaad32262be4087",
+  "physicalPages": {
+    "first": 16,
+    "last": 55
+  },
+  "sections": [
+    {
+      "sectionCode": "1.1",
+      "topicId": "9701-as-topic-01-atomic-structure",
+      "title": "Particles in the atom and atomic radius",
+      "physicalPage": 16,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leafOutcomeRefs": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.1.4",
+        "1.1.5",
+        "1.1.6",
+        "1.1.7"
+      ]
+    },
+    {
+      "sectionCode": "1.2",
+      "topicId": "9701-as-topic-01-atomic-structure",
+      "title": "Isotopes",
+      "physicalPage": 16,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.2.4"
+      ]
+    },
+    {
+      "sectionCode": "1.3",
+      "topicId": "9701-as-topic-01-atomic-structure",
+      "title": "Electrons, energy levels and atomic orbitals",
+      "physicalPage": 17,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "leafOutcomeRefs": [
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.3.6",
+        "1.3.7",
+        "1.3.8",
+        "1.3.9"
+      ]
+    },
+    {
+      "sectionCode": "1.4",
+      "topicId": "9701-as-topic-01-atomic-structure",
+      "title": "Ionisation energy",
+      "physicalPage": 17,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "leafOutcomeRefs": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5",
+        "1.4.6",
+        "1.4.7",
+        "1.4.8"
+      ]
+    },
+    {
+      "sectionCode": "2.1",
+      "topicId": "9701-as-topic-02-stoichiometry",
+      "title": "Relative masses of atoms and molecules",
+      "physicalPage": 18,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "2.1.1",
+        "2.1.2"
+      ]
+    },
+    {
+      "sectionCode": "2.2",
+      "topicId": "9701-as-topic-02-stoichiometry",
+      "title": "The mole and the Avogadro constant",
+      "physicalPage": 18,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "2.2.1"
+      ]
+    },
+    {
+      "sectionCode": "2.3",
+      "topicId": "9701-as-topic-02-stoichiometry",
+      "title": "Formulae",
+      "physicalPage": 18,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "2.3.1(a)",
+        "2.3.1(b)",
+        "2.3.2(a)",
+        "2.3.2(b)",
+        "2.3.3",
+        "2.3.4",
+        "2.3.5"
+      ]
+    },
+    {
+      "sectionCode": "2.4",
+      "topicId": "9701-as-topic-02-stoichiometry",
+      "title": "Reacting masses and volumes (of solutions and gases)",
+      "physicalPage": 18,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "2.4.1(a)",
+        "2.4.1(b)",
+        "2.4.1(c)",
+        "2.4.1(d)",
+        "2.4.1(e)"
+      ]
+    },
+    {
+      "sectionCode": "3.1",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Electronegativity and bonding",
+      "physicalPage": 19,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.1.4"
+      ]
+    },
+    {
+      "sectionCode": "3.2",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Ionic bonding",
+      "physicalPage": 19,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    {
+      "sectionCode": "3.3",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Metallic bonding",
+      "physicalPage": 19,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "3.3.1"
+      ]
+    },
+    {
+      "sectionCode": "3.4",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Covalent bonding and coordinate (dative covalent) bonding",
+      "physicalPage": 19,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "3.4.1(a)",
+        "3.4.1(b)",
+        "3.4.1(c)",
+        "3.4.2(a)",
+        "3.4.2(b)",
+        "3.4.2(c)",
+        "3.4.3(a)",
+        "3.4.3(b)"
+      ]
+    },
+    {
+      "sectionCode": "3.5",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Shapes of molecules",
+      "physicalPage": 20,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "3.5.1",
+        "3.5.2"
+      ]
+    },
+    {
+      "sectionCode": "3.6",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Intermolecular forces, electronegativity and bond properties",
+      "physicalPage": 21,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "3.6.1(a)",
+        "3.6.1(b)",
+        "3.6.2",
+        "3.6.3(a)",
+        "3.6.3(b)",
+        "3.6.3(c)",
+        "3.6.4"
+      ]
+    },
+    {
+      "sectionCode": "3.7",
+      "topicId": "9701-as-topic-03-bonding",
+      "title": "Dot-and-cross diagrams",
+      "physicalPage": 21,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "3.7.1"
+      ]
+    },
+    {
+      "sectionCode": "4.1",
+      "topicId": "9701-as-topic-04-states-of-matter",
+      "title": "The gaseous state: ideal and real gases and pV = nRT",
+      "physicalPage": 21,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3"
+      ]
+    },
+    {
+      "sectionCode": "4.2",
+      "topicId": "9701-as-topic-04-states-of-matter",
+      "title": "Bonding and structure",
+      "physicalPage": 22,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "4.2.1(a)",
+        "4.2.1(b)",
+        "4.2.1(c)",
+        "4.2.1(d)",
+        "4.2.2",
+        "4.2.3"
+      ]
+    },
+    {
+      "sectionCode": "5.1",
+      "topicId": "9701-as-topic-05-energetics",
+      "title": "Enthalpy change, Δ H",
+      "physicalPage": 22,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leafOutcomeRefs": [
+        "5.1.1",
+        "5.1.2",
+        "5.1.3(a)",
+        "5.1.3(b)",
+        "5.1.4",
+        "5.1.5",
+        "5.1.6",
+        "5.1.7"
+      ]
+    },
+    {
+      "sectionCode": "5.2",
+      "topicId": "9701-as-topic-05-energetics",
+      "title": "Hess’s Law",
+      "physicalPage": 22,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "5.2.1",
+        "5.2.2(a)",
+        "5.2.2(b)"
+      ]
+    },
+    {
+      "sectionCode": "6.1",
+      "topicId": "9701-as-topic-06-electrochemistry",
+      "title": "Redox processes: electron transfer and changes in oxidation number (oxidation state)",
+      "physicalPage": 23,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "6.1.1",
+        "6.1.2",
+        "6.1.3",
+        "6.1.4",
+        "6.1.5"
+      ]
+    },
+    {
+      "sectionCode": "7.1",
+      "topicId": "9701-as-topic-07-equilibria",
+      "title": "Chemical equilibria: reversible reactions, dynamic equilibrium",
+      "physicalPage": 23,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "leafOutcomeRefs": [
+        "7.1.1(a)",
+        "7.1.1(b)",
+        "7.1.1(c)",
+        "7.1.2",
+        "7.1.3",
+        "7.1.4",
+        "7.1.5",
+        "7.1.6",
+        "7.1.7",
+        "7.1.8",
+        "7.1.9",
+        "7.1.10"
+      ]
+    },
+    {
+      "sectionCode": "7.2",
+      "topicId": "9701-as-topic-07-equilibria",
+      "title": "Brønsted–Lowry theory of acids and bases",
+      "physicalPage": 23,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "leafOutcomeRefs": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "7.2.4",
+        "7.2.5",
+        "7.2.6",
+        "7.2.7",
+        "7.2.8",
+        "7.2.9",
+        "7.2.10"
+      ]
+    },
+    {
+      "sectionCode": "8.1",
+      "topicId": "9701-as-topic-08-kinetics",
+      "title": "Rate of reaction",
+      "physicalPage": 24,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.3"
+      ]
+    },
+    {
+      "sectionCode": "8.2",
+      "topicId": "9701-as-topic-08-kinetics",
+      "title": "Effect of temperature on reaction rates and the concept of activation energy",
+      "physicalPage": 24,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "8.2.1",
+        "8.2.2",
+        "8.2.3"
+      ]
+    },
+    {
+      "sectionCode": "8.3",
+      "topicId": "9701-as-topic-08-kinetics",
+      "title": "Homogeneous and heterogeneous catalysts",
+      "physicalPage": 24,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "8.3.1(a)",
+        "8.3.1(b)",
+        "8.3.1(c)"
+      ]
+    },
+    {
+      "sectionCode": "9.1",
+      "topicId": "9701-as-topic-09-periodicity",
+      "title": "Periodicity of physical properties of the elements in Period 3",
+      "physicalPage": 25,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "9.1.1",
+        "9.1.2"
+      ]
+    },
+    {
+      "sectionCode": "9.2",
+      "topicId": "9701-as-topic-09-periodicity",
+      "title": "Periodicity of chemical properties of the elements in Period 3",
+      "physicalPage": 25,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leafOutcomeRefs": [
+        "9.2.1",
+        "9.2.2",
+        "9.2.3",
+        "9.2.4",
+        "9.2.5",
+        "9.2.6",
+        "9.2.7"
+      ]
+    },
+    {
+      "sectionCode": "9.3",
+      "topicId": "9701-as-topic-09-periodicity",
+      "title": "Chemical periodicity of other elements",
+      "physicalPage": 25,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "9.3.1",
+        "9.3.2"
+      ]
+    },
+    {
+      "sectionCode": "10.1",
+      "topicId": "9701-as-topic-10-group-2",
+      "title": "Similarities and trends in the properties of the Group 2 metals, magnesium to barium, and their",
+      "physicalPage": 26,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "10.1.1",
+        "10.1.2",
+        "10.1.3",
+        "10.1.4",
+        "10.1.5"
+      ]
+    },
+    {
+      "sectionCode": "11.1",
+      "topicId": "9701-as-topic-11-group-17",
+      "title": "Physical properties of the Group 17 elements",
+      "physicalPage": 26,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "11.1.1",
+        "11.1.2",
+        "11.1.3"
+      ]
+    },
+    {
+      "sectionCode": "11.2",
+      "topicId": "9701-as-topic-11-group-17",
+      "title": "The chemical properties of the halogen elements and the hydrogen halides",
+      "physicalPage": 26,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "11.2.1",
+        "11.2.2",
+        "11.2.3"
+      ]
+    },
+    {
+      "sectionCode": "11.3",
+      "topicId": "9701-as-topic-11-group-17",
+      "title": "Some reactions of the halide ions",
+      "physicalPage": 26,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "11.3.1",
+        "11.3.2(a)",
+        "11.3.2(b)"
+      ]
+    },
+    {
+      "sectionCode": "11.4",
+      "topicId": "9701-as-topic-11-group-17",
+      "title": "The reactions of chlorine",
+      "physicalPage": 27,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "11.4.1",
+        "11.4.2"
+      ]
+    },
+    {
+      "sectionCode": "12.1",
+      "topicId": "9701-as-topic-12-nitrogen-sulfur",
+      "title": "Nitrogen and sulfur",
+      "physicalPage": 27,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "12.1.1",
+        "12.1.2(a)",
+        "12.1.2(b)",
+        "12.1.2(c)",
+        "12.1.3",
+        "12.1.4",
+        "12.1.5"
+      ]
+    },
+    {
+      "sectionCode": "13.1",
+      "topicId": "9701-as-topic-13-organic-introduction",
+      "title": "Formulae, functional groups and the naming of organic compounds",
+      "physicalPage": 30,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "13.1.1",
+        "13.1.2",
+        "13.1.3",
+        "13.1.4",
+        "13.1.5",
+        "13.1.6"
+      ]
+    },
+    {
+      "sectionCode": "13.2",
+      "topicId": "9701-as-topic-13-organic-introduction",
+      "title": "Characteristic organic reactions",
+      "physicalPage": 30,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "13.2.1(a)",
+        "13.2.1(b)",
+        "13.2.1(c)",
+        "13.2.1(d)",
+        "13.2.1(e)",
+        "13.2.1(f)",
+        "13.2.1(g)",
+        "13.2.2(a)",
+        "13.2.2(b)",
+        "13.2.2(c)",
+        "13.2.2(d)"
+      ]
+    },
+    {
+      "sectionCode": "13.3",
+      "topicId": "9701-as-topic-13-organic-introduction",
+      "title": "Shapes of organic molecules; σ and π bonds",
+      "physicalPage": 30,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "13.3.1",
+        "13.3.2",
+        "13.3.3",
+        "13.3.4"
+      ]
+    },
+    {
+      "sectionCode": "13.4",
+      "topicId": "9701-as-topic-13-organic-introduction",
+      "title": "Isomerism: structural and stereoisomerism",
+      "physicalPage": 31,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "13.4.1",
+        "13.4.2",
+        "13.4.3",
+        "13.4.4",
+        "13.4.5",
+        "13.4.6"
+      ]
+    },
+    {
+      "sectionCode": "14.1",
+      "topicId": "9701-as-topic-14-hydrocarbons",
+      "title": "Alkanes",
+      "physicalPage": 31,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "14.1.1(a)",
+        "14.1.1(b)",
+        "14.1.2(a)",
+        "14.1.2(b)",
+        "14.1.3",
+        "14.1.4",
+        "14.1.5",
+        "14.1.6"
+      ]
+    },
+    {
+      "sectionCode": "14.2",
+      "topicId": "9701-as-topic-14-hydrocarbons",
+      "title": "Alkenes",
+      "physicalPage": 32,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "14.2.1(a)",
+        "14.2.1(b)",
+        "14.2.1(c)",
+        "14.2.2(a)(i)",
+        "14.2.2(a)(ii)",
+        "14.2.2(a)(iii)",
+        "14.2.2(a)(iv)",
+        "14.2.2(b)",
+        "14.2.2(c)",
+        "14.2.2(d)",
+        "14.2.3",
+        "14.2.4",
+        "14.2.5"
+      ]
+    },
+    {
+      "sectionCode": "15.1",
+      "topicId": "9701-as-topic-15-halogen-compounds",
+      "title": "Halogenoalkanes",
+      "physicalPage": 32,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leafOutcomeRefs": [
+        "15.1.1(a)",
+        "15.1.1(b)",
+        "15.1.1(c)",
+        "15.1.2",
+        "15.1.3(a)",
+        "15.1.3(b)",
+        "15.1.3(c)",
+        "15.1.3(d)",
+        "15.1.4",
+        "15.1.5",
+        "15.1.6",
+        "15.1.7"
+      ]
+    },
+    {
+      "sectionCode": "16.1",
+      "topicId": "9701-as-topic-16-hydroxy-compounds",
+      "title": "Alcohols",
+      "physicalPage": 33,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "16.1.1(a)",
+        "16.1.1(b)",
+        "16.1.1(c)",
+        "16.1.1(d)",
+        "16.1.1(e)",
+        "16.1.1(f)",
+        "16.1.2(a)",
+        "16.1.2(b)",
+        "16.1.2(c)",
+        "16.1.2(d)(i)",
+        "16.1.2(d)(ii)",
+        "16.1.2(e)",
+        "16.1.2(f)",
+        "16.1.3(a)",
+        "16.1.3(b)",
+        "16.1.4",
+        "16.1.5"
+      ]
+    },
+    {
+      "sectionCode": "17.1",
+      "topicId": "9701-as-topic-17-carbonyl-compounds",
+      "title": "Aldehydes and ketones",
+      "physicalPage": 34,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "17.1.1(a)",
+        "17.1.1(b)",
+        "17.1.2(a)",
+        "17.1.2(b)",
+        "17.1.3",
+        "17.1.4",
+        "17.1.5",
+        "17.1.6"
+      ]
+    },
+    {
+      "sectionCode": "18.1",
+      "topicId": "9701-as-topic-18-carboxylic-acids",
+      "title": "Carboxylic acids",
+      "physicalPage": 34,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "18.1.1(a)",
+        "18.1.1(b)",
+        "18.1.1(c)",
+        "18.1.2(a)",
+        "18.1.2(b)",
+        "18.1.2(c)",
+        "18.1.2(d)",
+        "18.1.2(e)"
+      ]
+    },
+    {
+      "sectionCode": "18.2",
+      "topicId": "9701-as-topic-18-carboxylic-acids",
+      "title": "Esters",
+      "physicalPage": 34,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "18.2.1(a)",
+        "18.2.2"
+      ]
+    },
+    {
+      "sectionCode": "19.1",
+      "topicId": "9701-as-topic-19-nitrogen-compounds",
+      "title": "Primary amines",
+      "physicalPage": 35,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "19.1.1(a)"
+      ]
+    },
+    {
+      "sectionCode": "19.2",
+      "topicId": "9701-as-topic-19-nitrogen-compounds",
+      "title": "Nitriles and hydroxynitriles",
+      "physicalPage": 35,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "19.2.1(a)",
+        "19.2.2(a)",
+        "19.2.3"
+      ]
+    },
+    {
+      "sectionCode": "20.1",
+      "topicId": "9701-as-topic-20-polymerisation",
+      "title": "Addition polymerisation",
+      "physicalPage": 35,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "20.1.1",
+        "20.1.2",
+        "20.1.3",
+        "20.1.4"
+      ]
+    },
+    {
+      "sectionCode": "21.1",
+      "topicId": "9701-as-topic-21-organic-synthesis",
+      "title": "Organic synthesis",
+      "physicalPage": 35,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "21.1.1(a)",
+        "21.1.1(b)",
+        "21.1.2",
+        "21.1.3"
+      ]
+    },
+    {
+      "sectionCode": "22.1",
+      "topicId": "9701-as-topic-22-analytical-techniques",
+      "title": "Infrared spectroscopy",
+      "physicalPage": 36,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "22.1.1"
+      ]
+    },
+    {
+      "sectionCode": "22.2",
+      "topicId": "9701-as-topic-22-analytical-techniques",
+      "title": "Mass spectrometry",
+      "physicalPage": 36,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "22.2.1",
+        "22.2.2",
+        "22.2.3",
+        "22.2.4",
+        "22.2.5",
+        "22.2.6"
+      ]
+    },
+    {
+      "sectionCode": "23.1",
+      "topicId": "9701-a2-topic-23-energetics",
+      "title": "Lattice energy and Born-Haber cycles",
+      "physicalPage": 37,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "23.1.1(a)",
+        "23.1.1(b)",
+        "23.1.2(a)",
+        "23.1.2(b)",
+        "23.1.2(c)",
+        "23.1.3",
+        "23.1.4",
+        "23.1.5"
+      ]
+    },
+    {
+      "sectionCode": "23.2",
+      "topicId": "9701-a2-topic-23-energetics",
+      "title": "Enthalpies of solution and hydration",
+      "physicalPage": 37,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "23.2.1",
+        "23.2.2",
+        "23.2.3",
+        "23.2.4"
+      ]
+    },
+    {
+      "sectionCode": "23.3",
+      "topicId": "9701-a2-topic-23-energetics",
+      "title": "Entropy change, Δ S",
+      "physicalPage": 37,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "23.3.1",
+        "23.3.2(a)",
+        "23.3.2(b)",
+        "23.3.2(c)",
+        "23.3.3"
+      ]
+    },
+    {
+      "sectionCode": "23.4",
+      "topicId": "9701-a2-topic-23-energetics",
+      "title": "Gibbs free energy change, Δ G",
+      "physicalPage": 38,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "23.4.1",
+        "23.4.2",
+        "23.4.3",
+        "23.4.4"
+      ]
+    },
+    {
+      "sectionCode": "24.1",
+      "topicId": "9701-a2-topic-24-electrochemistry",
+      "title": "Electrolysis",
+      "physicalPage": 38,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "24.1.1",
+        "24.1.2",
+        "24.1.3(a)",
+        "24.1.3(b)",
+        "24.1.4"
+      ]
+    },
+    {
+      "sectionCode": "24.2",
+      "topicId": "9701-a2-topic-24-electrochemistry",
+      "title": "Standard electrode potentials E ⦵; standard cell potentials E ⦵ and the Nernst equation",
+      "physicalPage": 38,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "leafOutcomeRefs": [
+        "24.2.1(a)",
+        "24.2.1(b)",
+        "24.2.2",
+        "24.2.3(a)",
+        "24.2.3(b)",
+        "24.2.4",
+        "24.2.5(a)",
+        "24.2.5(b)",
+        "24.2.6",
+        "24.2.7",
+        "24.2.8",
+        "24.2.9",
+        "24.2.10"
+      ]
+    },
+    {
+      "sectionCode": "25.1",
+      "topicId": "9701-a2-topic-25-equilibria",
+      "title": "Acids and bases",
+      "physicalPage": 39,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "leafOutcomeRefs": [
+        "25.1.1",
+        "25.1.2",
+        "25.1.3",
+        "25.1.4(a)",
+        "25.1.4(b)",
+        "25.1.4(c)",
+        "25.1.5(a)",
+        "25.1.5(b)",
+        "25.1.5(c)",
+        "25.1.5(d)",
+        "25.1.6",
+        "25.1.7",
+        "25.1.8",
+        "25.1.9",
+        "25.1.10(a)",
+        "25.1.10(b)"
+      ]
+    },
+    {
+      "sectionCode": "25.2",
+      "topicId": "9701-a2-topic-25-equilibria",
+      "title": "Partition coefficients",
+      "physicalPage": 39,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "25.2.1",
+        "25.2.2",
+        "25.2.3"
+      ]
+    },
+    {
+      "sectionCode": "26.1",
+      "topicId": "9701-a2-topic-26-kinetics",
+      "title": "Simple rate equations, orders of reaction and rate constants",
+      "physicalPage": 40,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "26.1.1",
+        "26.1.2(a)",
+        "26.1.2(b)",
+        "26.1.2(c)",
+        "26.1.2(d)",
+        "26.1.2(e)",
+        "26.1.3(a)",
+        "26.1.3(b)",
+        "26.1.4(a)",
+        "26.1.4(b)",
+        "26.1.5(a)",
+        "26.1.5(b)",
+        "26.1.5(c)",
+        "26.1.5(d)",
+        "26.1.5(e)",
+        "26.1.6"
+      ]
+    },
+    {
+      "sectionCode": "26.2",
+      "topicId": "9701-a2-topic-26-kinetics",
+      "title": "Homogeneous and heterogeneous catalysts",
+      "physicalPage": 40,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "26.2.1",
+        "26.2.2(a)",
+        "26.2.2(b)",
+        "26.2.3(a)",
+        "26.2.3(b)"
+      ]
+    },
+    {
+      "sectionCode": "27.1",
+      "topicId": "9701-a2-topic-27-group-2",
+      "title": "Similarities and trends in the properties of the Group 2 metals, magnesium to barium, and their",
+      "physicalPage": 41,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "27.1.1",
+        "27.1.2"
+      ]
+    },
+    {
+      "sectionCode": "28.1",
+      "topicId": "9701-a2-topic-28-transition-elements",
+      "title": "General physical and chemical properties of the first row of transition elements, titanium to copper",
+      "physicalPage": 41,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leafOutcomeRefs": [
+        "28.1.1",
+        "28.1.2",
+        "28.1.3(a)",
+        "28.1.3(b)",
+        "28.1.3(c)",
+        "28.1.3(d)",
+        "28.1.4",
+        "28.1.5",
+        "28.1.6"
+      ]
+    },
+    {
+      "sectionCode": "28.2",
+      "topicId": "9701-a2-topic-28-transition-elements",
+      "title": "General characteristic chemical properties of the first set of transition elements, titanium to copper",
+      "physicalPage": 42,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "leafOutcomeRefs": [
+        "28.2.1",
+        "28.2.2",
+        "28.2.3(a)",
+        "28.2.3(b)",
+        "28.2.3(c)",
+        "28.2.4",
+        "28.2.5",
+        "28.2.6(a)",
+        "28.2.6(b)",
+        "28.2.7",
+        "28.2.8",
+        "28.2.9(a)",
+        "28.2.9(b)",
+        "28.2.9(c)",
+        "28.2.10"
+      ]
+    },
+    {
+      "sectionCode": "28.3",
+      "topicId": "9701-a2-topic-28-transition-elements",
+      "title": "Colour of complexes",
+      "physicalPage": 42,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "28.3.1",
+        "28.3.2(a)",
+        "28.3.2(b)",
+        "28.3.3",
+        "28.3.4",
+        "28.3.5"
+      ]
+    },
+    {
+      "sectionCode": "28.4",
+      "topicId": "9701-a2-topic-28-transition-elements",
+      "title": "Stereoisomerism in transition element complexes",
+      "physicalPage": 43,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "28.4.1(a)",
+        "28.4.1(b)",
+        "28.4.2(a)"
+      ]
+    },
+    {
+      "sectionCode": "28.5",
+      "topicId": "9701-a2-topic-28-transition-elements",
+      "title": "Stability constants, K stab",
+      "physicalPage": 43,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "28.5.1",
+        "28.5.2",
+        "28.5.3",
+        "28.5.4"
+      ]
+    },
+    {
+      "sectionCode": "29.1",
+      "topicId": "9701-a2-topic-29-organic-introduction",
+      "title": "Formulae, functional groups and the naming of organic compounds",
+      "physicalPage": 45,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "29.1.1",
+        "29.1.2",
+        "29.1.3",
+        "29.1.4"
+      ]
+    },
+    {
+      "sectionCode": "29.2",
+      "topicId": "9701-a2-topic-29-organic-introduction",
+      "title": "Characteristic organic reactions",
+      "physicalPage": 45,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "29.2.1(a)",
+        "29.2.1(b)"
+      ]
+    },
+    {
+      "sectionCode": "29.3",
+      "topicId": "9701-a2-topic-29-organic-introduction",
+      "title": "Shapes of aromatic organic molecules; σ and π bonds",
+      "physicalPage": 45,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "29.3.1"
+      ]
+    },
+    {
+      "sectionCode": "29.4",
+      "topicId": "9701-a2-topic-29-organic-introduction",
+      "title": "Isomerism: optical",
+      "physicalPage": 45,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "29.4.1",
+        "29.4.2",
+        "29.4.3",
+        "29.4.4(a)",
+        "29.4.4(b)",
+        "29.4.4(c)"
+      ]
+    },
+    {
+      "sectionCode": "30.1",
+      "topicId": "9701-a2-topic-30-hydrocarbons",
+      "title": "Arenes",
+      "physicalPage": 46,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "30.1.1(a)",
+        "30.1.1(b)",
+        "30.1.1(c)",
+        "30.1.1(d)",
+        "30.1.1(e)",
+        "30.1.1(f)",
+        "30.1.2(a)",
+        "30.1.2(b)",
+        "30.1.3",
+        "30.1.4"
+      ]
+    },
+    {
+      "sectionCode": "31.1",
+      "topicId": "9701-a2-topic-31-halogen-compounds",
+      "title": "Halogen compounds",
+      "physicalPage": 46,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "31.1.1",
+        "31.1.2"
+      ]
+    },
+    {
+      "sectionCode": "32.1",
+      "topicId": "9701-a2-topic-32-hydroxy-compounds",
+      "title": "Alcohols",
+      "physicalPage": 46,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "32.1.1"
+      ]
+    },
+    {
+      "sectionCode": "32.2",
+      "topicId": "9701-a2-topic-32-hydroxy-compounds",
+      "title": "Phenol",
+      "physicalPage": 47,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leafOutcomeRefs": [
+        "32.2.1(a)",
+        "32.2.2(a)",
+        "32.2.2(b)",
+        "32.2.2(c)",
+        "32.2.2(d)",
+        "32.2.2(e)",
+        "32.2.3",
+        "32.2.4",
+        "32.2.5",
+        "32.2.6",
+        "32.2.7"
+      ]
+    },
+    {
+      "sectionCode": "33.1",
+      "topicId": "9701-a2-topic-33-carboxylic-acids",
+      "title": "Carboxylic acids",
+      "physicalPage": 47,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "33.1.1(a)",
+        "33.1.2",
+        "33.1.3(a)",
+        "33.1.3(b)",
+        "33.1.4",
+        "33.1.5"
+      ]
+    },
+    {
+      "sectionCode": "33.2",
+      "topicId": "9701-a2-topic-33-carboxylic-acids",
+      "title": "Esters",
+      "physicalPage": 47,
+      "parentOutcomeNumbers": [
+        1
+      ],
+      "leafOutcomeRefs": [
+        "33.2.1(a)"
+      ]
+    },
+    {
+      "sectionCode": "33.3",
+      "topicId": "9701-a2-topic-33-carboxylic-acids",
+      "title": "Acyl chlorides",
+      "physicalPage": 48,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "33.3.1(a)",
+        "33.3.2(a)",
+        "33.3.2(b)",
+        "33.3.2(c)",
+        "33.3.2(d)",
+        "33.3.2(e)",
+        "33.3.3(a)",
+        "33.3.4"
+      ]
+    },
+    {
+      "sectionCode": "34.1",
+      "topicId": "9701-a2-topic-34-nitrogen-compounds",
+      "title": "Primary and secondary amines",
+      "physicalPage": 48,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "34.1.1(a)",
+        "34.1.1(b)",
+        "34.1.1(c)",
+        "34.1.1(d)",
+        "34.1.2",
+        "34.1.3"
+      ]
+    },
+    {
+      "sectionCode": "34.2",
+      "topicId": "9701-a2-topic-34-nitrogen-compounds",
+      "title": "Phenylamine and azo compounds",
+      "physicalPage": 48,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "34.2.1",
+        "34.2.2(a)",
+        "34.2.2(b)",
+        "34.2.3",
+        "34.2.4(a)",
+        "34.2.4(b)",
+        "34.2.4(c)",
+        "34.2.4(d)"
+      ]
+    },
+    {
+      "sectionCode": "34.3",
+      "topicId": "9701-a2-topic-34-nitrogen-compounds",
+      "title": "Amides",
+      "physicalPage": 49,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "34.3.1(a)",
+        "34.3.1(b)",
+        "34.3.2(a)",
+        "34.3.2(b)",
+        "34.3.3"
+      ]
+    },
+    {
+      "sectionCode": "34.4",
+      "topicId": "9701-a2-topic-34-nitrogen-compounds",
+      "title": "Amino acids",
+      "physicalPage": 49,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "34.4.1",
+        "34.4.2",
+        "34.4.3"
+      ]
+    },
+    {
+      "sectionCode": "35.1",
+      "topicId": "9701-a2-topic-35-polymerisation",
+      "title": "Condensation polymerisation",
+      "physicalPage": 49,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leafOutcomeRefs": [
+        "35.1.1(a)",
+        "35.1.1(b)",
+        "35.1.2(a)",
+        "35.1.2(b)",
+        "35.1.2(c)",
+        "35.1.3",
+        "35.1.4"
+      ]
+    },
+    {
+      "sectionCode": "35.2",
+      "topicId": "9701-a2-topic-35-polymerisation",
+      "title": "Predicting the type of polymerisation",
+      "physicalPage": 49,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "35.2.1",
+        "35.2.2"
+      ]
+    },
+    {
+      "sectionCode": "35.3",
+      "topicId": "9701-a2-topic-35-polymerisation",
+      "title": "Degradable polymers",
+      "physicalPage": 50,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "35.3.1",
+        "35.3.2",
+        "35.3.3"
+      ]
+    },
+    {
+      "sectionCode": "36.1",
+      "topicId": "9701-a2-topic-36-organic-synthesis",
+      "title": "Organic synthesis",
+      "physicalPage": 50,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "36.1.1(a)",
+        "36.1.1(b)",
+        "36.1.2",
+        "36.1.3"
+      ]
+    },
+    {
+      "sectionCode": "37.1",
+      "topicId": "9701-a2-topic-37-analytical-techniques",
+      "title": "Thin-layer chromatography",
+      "physicalPage": 50,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "37.1.1(a)",
+        "37.1.1(b)",
+        "37.1.1(c)",
+        "37.1.1(d)",
+        "37.1.2",
+        "37.1.3"
+      ]
+    },
+    {
+      "sectionCode": "37.2",
+      "topicId": "9701-a2-topic-37-analytical-techniques",
+      "title": "Gas / liquid chromatography",
+      "physicalPage": 50,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3
+      ],
+      "leafOutcomeRefs": [
+        "37.2.1(a)",
+        "37.2.1(b)",
+        "37.2.1(c)",
+        "37.2.2",
+        "37.2.3"
+      ]
+    },
+    {
+      "sectionCode": "37.3",
+      "topicId": "9701-a2-topic-37-analytical-techniques",
+      "title": "Carbon-13 NMR spectroscopy",
+      "physicalPage": 51,
+      "parentOutcomeNumbers": [
+        1,
+        2
+      ],
+      "leafOutcomeRefs": [
+        "37.3.1(a)",
+        "37.3.1(b)",
+        "37.3.2"
+      ]
+    },
+    {
+      "sectionCode": "37.4",
+      "topicId": "9701-a2-topic-37-analytical-techniques",
+      "title": "Proton ( ^1 H) NMR spectroscopy",
+      "physicalPage": 51,
+      "parentOutcomeNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "leafOutcomeRefs": [
+        "37.4.1(a)",
+        "37.4.1(b)",
+        "37.4.1(c)",
+        "37.4.1(d)",
+        "37.4.2",
+        "37.4.3",
+        "37.4.4",
+        "37.4.5"
+      ]
+    }
+  ],
+  "rejectedNumberLines": [
+    {
+      "physicalPage": 20,
+      "sectionCode": "3.4",
+      "expectedNumber": 2,
+      "targetSourceOutcomeRef": "3.4.1(c)",
+      "line": "4 2 6"
+    },
+    {
+      "physicalPage": 26,
+      "sectionCode": "11.3",
+      "expectedNumber": 3,
+      "targetSourceOutcomeRef": "11.3.2(a)",
+      "line": "3 2"
+    },
+    {
+      "physicalPage": 33,
+      "sectionCode": "16.1",
+      "expectedNumber": 5,
+      "targetSourceOutcomeRef": "16.1.4",
+      "line": "2 2"
+    },
+    {
+      "physicalPage": 34,
+      "sectionCode": "17.1",
+      "expectedNumber": 7,
+      "targetSourceOutcomeRef": "17.1.6",
+      "line": "2 2"
+    },
+    {
+      "physicalPage": 40,
+      "sectionCode": "26.2",
+      "expectedNumber": 4,
+      "targetSourceOutcomeRef": "26.2.3(b)",
+      "line": "2 8"
+    },
+    {
+      "physicalPage": 42,
+      "sectionCode": "28.2",
+      "expectedNumber": 4,
+      "targetSourceOutcomeRef": "28.2.3(a)",
+      "line": "2 3"
+    },
+    {
+      "physicalPage": 42,
+      "sectionCode": "28.2",
+      "expectedNumber": 4,
+      "targetSourceOutcomeRef": "28.2.3(b)",
+      "line": "2 4"
+    },
+    {
+      "physicalPage": 42,
+      "sectionCode": "28.2",
+      "expectedNumber": 10,
+      "targetSourceOutcomeRef": "28.2.9(a)",
+      "line": "4 2 4"
+    },
+    {
+      "physicalPage": 43,
+      "sectionCode": "28.4",
+      "expectedNumber": 2,
+      "targetSourceOutcomeRef": "28.4.1(a)",
+      "line": "3 4 2 2 2 2 2 2 2 2 2"
+    },
+    {
+      "physicalPage": 43,
+      "sectionCode": "28.4",
+      "expectedNumber": 2,
+      "targetSourceOutcomeRef": "28.4.1(b)",
+      "line": "2 2 2 2 3 2 2 2 2 2 2 2"
+    },
+    {
+      "physicalPage": 46,
+      "sectionCode": "30.1",
+      "expectedNumber": 2,
+      "targetSourceOutcomeRef": "30.1.1(b)",
+      "line": "25 °C and 60 °C"
+    }
+  ],
+  "rejectedParentheticalLines": [],
+  "unresolvedSourceOutcomeRefs": [
+    "11.3.2(a)",
+    "16.1.4",
+    "17.1.6",
+    "26.2.3(b)",
+    "28.2.3(a)",
+    "28.2.3(b)",
+    "28.2.9(a)",
+    "28.4.1(a)",
+    "28.4.1(b)",
+    "3.4.1(c)",
+    "30.1.1(b)"
+  ]
+}

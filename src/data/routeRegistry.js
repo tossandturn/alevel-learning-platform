@@ -8,7 +8,7 @@ import { CAMBRIDGE_9702_AS_SYLLABUS } from './syllabus/cambridge-9702-as-2025-20
 import { CAMBRIDGE_9702_A2_TOPICS } from './syllabus/cambridge-9702-a2-2025-2027.js'
 import { CAMBRIDGE_9702_A2_SYLLABUS } from './syllabus/cambridge-9702-a2-2025-2027.js'
 import { CAMBRIDGE_9701_AS_SYLLABUS, CAMBRIDGE_9701_A2_SYLLABUS } from './syllabus/cambridge-9701-2025-2027.js'
-import { attach9701FirstReviewedOutcomes } from './syllabus/chemistry-9701-first-reviewed-outcomes.js'
+import { attach9701CurrentOfficialOutcomes } from './syllabus/chemistry-9701-2025-2027-outcomes.js'
 import { CAMBRIDGE_9708_AS_SYLLABUS, CAMBRIDGE_9708_A2_SYLLABUS } from './syllabus/cambridge-9708-2026-2028.js'
 import { CAMBRIDGE_9709_AS_P1_S1_TOPICS } from './syllabus/cambridge-9709-as-p1-s1-2026-2027.js'
 import { cambridge9709SyllabusForRoute, cambridge9709TopicsForRoute } from './syllabus/cambridge-9709-2026-2027.js'
@@ -144,7 +144,7 @@ function cieRoute({ routeId, qualification, stage, subject, subjectId, code, pap
         ...scope,
         notes: Object.freeze(Array.isArray(scope.notes) ? [...scope.notes] : []),
       }))),
-      topics: Object.freeze(attach9701FirstReviewedOutcomes(routeId, sourceBackedTopics)),
+      topics: Object.freeze(attach9701CurrentOfficialOutcomes(routeId, sourceBackedTopics)),
     }),
   })
 }
