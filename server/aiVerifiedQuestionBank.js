@@ -9,6 +9,7 @@ import {
 import { routeById } from '../src/data/routeRegistry.js'
 import { getExamPaperProfile } from '../src/data/examStructure.js'
 import { CAMBRIDGE_9701_2022_2024_POINT_ROWS } from '../src/data/syllabus/chemistry-9701-2022-2024-outcomes.generated.js'
+import { CAMBRIDGE_9701_PAPER_IDENTITIES } from '../src/data/syllabus/chemistry-9701-paper-identities.generated.js'
 import { STEM_AI_PART_EVIDENCE_BINDING_SCHEMA_VERSION } from '../src/lib/sourceContentContract.js'
 import { syllabusPracticeComponentsForRoute } from '../src/lib/syllabusPracticeRoutes.js'
 import { registerAiStudyObjectiveKey, aiStudyObjectiveKey } from './aiStudyObjectiveKeys.js'
@@ -295,6 +296,64 @@ const historical9701PointsByVersion = new Map([
     .filter((point) => point.sourceTextIntegrity === 'structurally-extracted')
     .map((point) => [point.sourceOutcomeRef, point]))],
 ])
+const trusted9701PapersByFile = new Map(CAMBRIDGE_9701_PAPER_IDENTITIES.map((paper) => [paper.file, paper]))
+const trusted9701ExamSyllabusByYear = new Map([
+  [2022, '2022-2024'],
+  [2023, '2022-2024'],
+  [2024, '2022-2024'],
+  [2025, '2025-2027'],
+])
+
+function trusted9701PaperIdentity({
+  metadata,
+  markSchemeMetadata,
+  questionHash,
+  markSchemeHash,
+  resolvedSources,
+}) {
+  if (metadata?.subjectCode !== '9701') return null
+  const question = trusted9701PapersByFile.get(metadata.questionFile)
+  const markScheme = trusted9701PapersByFile.get(markSchemeMetadata?.questionFile)
+  const sourceVariant = `${metadata.sourceComponent}${metadata.variant}`
+  const markSchemeVariant = `${markSchemeMetadata?.sourceComponent}${markSchemeMetadata?.variant}`
+  const examSyllabusYears = trusted9701ExamSyllabusByYear.get(metadata.year)
+  if (!question || !markScheme || !examSyllabusYears
+    || metadata.kind !== 'qp' || markSchemeMetadata?.kind !== 'ms'
+    || question.kind !== 'qp' || markScheme.kind !== 'ms'
+    || question.sha256 !== questionHash || markScheme.sha256 !== markSchemeHash
+    || question.year !== metadata.year || markScheme.year !== markSchemeMetadata.year
+    || question.year !== markScheme.year
+    || question.season !== metadata.season || markScheme.season !== markSchemeMetadata.season
+    || question.season !== markScheme.season
+    || question.variant !== sourceVariant || markScheme.variant !== markSchemeVariant
+    || question.variant !== markScheme.variant
+    || question.pairKey !== markScheme.pairKey
+    || !resolvedSources) return null
+
+  let questionStat
+  let markSchemeStat
+  try {
+    questionStat = fs.statSync(resolvedSources.questionPath, { throwIfNoEntry: false })
+    markSchemeStat = fs.statSync(resolvedSources.markSchemePath, { throwIfNoEntry: false })
+  } catch {
+    return null
+  }
+  if (!questionStat?.isFile() || !markSchemeStat?.isFile()
+    || questionStat.size !== question.bytes || markSchemeStat.size !== markScheme.bytes) return null
+
+  const questionSnapshot = verifiedFileSha256Snapshot(resolvedSources.questionPath, questionHash)
+  const markSchemeSnapshot = verifiedFileSha256Snapshot(resolvedSources.markSchemePath, markSchemeHash)
+  if (!questionSnapshot || !markSchemeSnapshot
+    || fileSnapshot(resolvedSources.questionPath) !== questionSnapshot
+    || fileSnapshot(resolvedSources.markSchemePath) !== markSchemeSnapshot) return null
+  return Object.freeze({
+    examSyllabusYears,
+    sourceSnapshots: Object.freeze([
+      Object.freeze({ path: resolvedSources.questionPath, snapshot: questionSnapshot }),
+      Object.freeze({ path: resolvedSources.markSchemePath, snapshot: markSchemeSnapshot }),
+    ]),
+  })
+}
 
 function normalized9701BindingScope(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !Array.isArray(value.outcomes)) return null
@@ -343,7 +402,7 @@ function validHistorical9701ExamScope(scope, currentPoints) {
   return JSON.stringify(scope.outcomes) === JSON.stringify(expectedOutcomes)
 }
 
-function provisional9701PointUseAccepted({ artifact, candidate, verification, routeConfig, syllabusPointIds }) {
+function provisional9701PointUseAccepted({ artifact, candidate, verification, routeConfig, syllabusPointIds, examSyllabusYears }) {
   const points = syllabusPointIds.map((pointId) => routeConfig?.pointsById?.get(pointId))
   if (routeConfig?.subjectCode !== '9701') return true
   if (!syllabusPointIds.length || points.some((point) => !point)) return false
@@ -354,8 +413,12 @@ function provisional9701PointUseAccepted({ artifact, candidate, verification, ro
   const expectedLearning = current9701LearningScope(points)
   const independentExam = normalized9701BindingScope(artifact?.independentReview?.result?.examSyllabusBinding)
   const independentLearning = normalized9701BindingScope(artifact?.independentReview?.result?.learningSyllabusBinding)
-  const historicalExam = exam?.years !== expectedLearning?.years || exam?.sha256 !== expectedLearning?.sha256
+  const expectedExamSha256 = trusted9701SyllabusSources.get(examSyllabusYears)
+  const historicalExam = examSyllabusYears !== expectedLearning?.years
   return points.every(Boolean)
+    && Boolean(expectedExamSha256)
+    && exam?.years === examSyllabusYears
+    && exam?.sha256 === expectedExamSha256
     && artifact?.studentRelease?.review?.method === 'single-model-plus-independent-source-review'
     && hasValidAiStudentStudyRelease(artifact)
     && artifact?.sourceReview?.confirmations?.topicMappingConfirmed === true
@@ -456,7 +519,7 @@ function exactPartEvidenceBindings({ candidate, verification, candidateRegions, 
   return Object.freeze({ optedIn: true, byLabel })
 }
 
-function questionFromArtifact(artifact, candidate, verification, metadata, routeConfig) {
+function questionFromArtifact(artifact, candidate, verification, metadata, routeConfig, examSyllabusYears) {
   const source = artifact.source || {}
   const sourceHash = normalizedHash(source.questionPdfSha256)
   const markSchemeHash = normalizedHash(source.markSchemePdfSha256)
@@ -516,6 +579,7 @@ function questionFromArtifact(artifact, candidate, verification, metadata, route
       verification,
       routeConfig,
       syllabusPointIds: candidateSyllabusPointIds,
+      examSyllabusYears,
     })
     || !regions?.length
     || !markSchemeEvidence?.length
@@ -696,7 +760,7 @@ function questionFromArtifact(artifact, candidate, verification, metadata, route
   return registerAiStudyObjectiveKey(group, artifact, candidate)
 }
 
-export function questionGroupsFromAiArtifacts(artifacts = [], { libraryRoot } = {}) {
+function questionGroupsFromAiArtifactsInternal(artifacts = [], { libraryRoot, verifiedSourceSnapshots } = {}) {
   const groups = []
   const seen = new Map()
   const conflicted = new Set()
@@ -720,6 +784,19 @@ export function questionGroupsFromAiArtifacts(artifacts = [], { libraryRoot } = 
       || !withinSubjectLibrary(resolvedSources.markSchemePath, libraryRoot, metadata.subjectCode)) continue
     if (path.basename(resolvedSources.questionPath) !== metadata.questionFile || path.basename(resolvedSources.markSchemePath) !== metadata.markSchemeFile) continue
     if (asText(artifact.paperId) !== metadata.paperId) continue
+    const trusted9701Identity = metadata.subjectCode === '9701'
+      ? trusted9701PaperIdentity({
+          metadata,
+          markSchemeMetadata,
+          questionHash: sourceHash,
+          markSchemeHash,
+          resolvedSources,
+        })
+      : null
+    if (metadata.subjectCode === '9701' && !trusted9701Identity) continue
+    if (trusted9701Identity && Array.isArray(verifiedSourceSnapshots)) {
+      verifiedSourceSnapshots.push(...trusted9701Identity.sourceSnapshots)
+    }
     const candidates = Array.isArray(artifact.candidate?.questions) ? artifact.candidate.questions : null
     const verifications = Array.isArray(artifact.verification?.questions) ? artifact.verification.questions : null
     const candidateNumbers = canonicalQuestionNumberSet(candidates)
@@ -731,7 +808,14 @@ export function questionGroupsFromAiArtifacts(artifacts = [], { libraryRoot } = 
     const artifactGroups = []
     let invalidArtifact = false
     for (const candidate of candidates) {
-      const group = questionFromArtifact(artifact, candidate, verificationByNumber.get(canonicalQuestionNumber(candidate?.questionNumber)), metadata, routeConfig)
+      const group = questionFromArtifact(
+        artifact,
+        candidate,
+        verificationByNumber.get(canonicalQuestionNumber(candidate?.questionNumber)),
+        metadata,
+        routeConfig,
+        trusted9701Identity?.examSyllabusYears,
+      )
       if (!group) {
         invalidArtifact = true
         break
@@ -774,6 +858,10 @@ export function questionGroupsFromAiArtifacts(artifacts = [], { libraryRoot } = 
     || left.sourceRef.question.localeCompare(right.sourceRef.question, undefined, { numeric: true })))
 }
 
+export function questionGroupsFromAiArtifacts(artifacts = [], { libraryRoot } = {}) {
+  return questionGroupsFromAiArtifactsInternal(artifacts, { libraryRoot })
+}
+
 function artifactPaths(root, limit) {
   const resolvedRoot = path.resolve(String(root || ''))
   if (!fs.statSync(resolvedRoot, { throwIfNoEntry: false })?.isDirectory()) return []
@@ -789,14 +877,32 @@ function artifactPaths(root, limit) {
 }
 
 function fileSnapshot(filePath) {
-  const stat = fs.statSync(filePath, { throwIfNoEntry: false })
-  return stat?.isFile() ? `${filePath}:${stat.size}:${stat.mtimeMs}` : `${filePath}:missing`
+  try {
+    const stat = fs.statSync(filePath, { bigint: true, throwIfNoEntry: false })
+    return stat?.isFile()
+      ? `${filePath}:${stat.dev}:${stat.ino}:${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}`
+      : `${filePath}:missing`
+  } catch {
+    return `${filePath}:unreadable`
+  }
 }
 
 function fileSha256(filePath) {
   const hash = crypto.createHash('sha256')
   const bytes = fs.readFileSync(filePath)
   return hash.update(bytes).digest('hex')
+}
+
+function verifiedFileSha256Snapshot(filePath, expectedSha256) {
+  const before = fileSnapshot(filePath)
+  if (before.endsWith(':missing') || before.endsWith(':unreadable')) return ''
+  try {
+    if (fileSha256(filePath) !== expectedSha256) return ''
+  } catch {
+    return ''
+  }
+  const after = fileSnapshot(filePath)
+  return before === after ? after : ''
 }
 
 function readVerifiedCoordinateArtifact(artifactPath, libraryRoot) {
@@ -856,15 +962,19 @@ function readVerifiedCoordinateArtifact(artifactPath, libraryRoot) {
   const questionStat = fs.statSync(questionPath, { throwIfNoEntry: false })
   const markSchemeStat = fs.statSync(markSchemePath, { throwIfNoEntry: false })
   if (!questionStat?.isFile() || !markSchemeStat?.isFile() || questionStat.size <= 0 || markSchemeStat.size <= 0) return null
-  try {
-    if (fileSha256(questionPath) !== questionHash || fileSha256(markSchemePath) !== markSchemeHash) return null
-  } catch {
-    return null
-  }
+  const questionSnapshot = verifiedFileSha256Snapshot(questionPath, questionHash)
+  const markSchemeSnapshot = verifiedFileSha256Snapshot(markSchemePath, markSchemeHash)
+  if (!questionSnapshot || !markSchemeSnapshot
+    || fileSnapshot(questionPath) !== questionSnapshot
+    || fileSnapshot(markSchemePath) !== markSchemeSnapshot) return null
   return Object.freeze({
     artifact,
     metadata,
     sourcePaths: Object.freeze([questionPath, markSchemePath]),
+    sourceSnapshots: Object.freeze([
+      Object.freeze({ path: questionPath, snapshot: questionSnapshot }),
+      Object.freeze({ path: markSchemePath, snapshot: markSchemeSnapshot }),
+    ]),
     documents: Object.freeze([
       Object.freeze({ subject: metadata.subjectCode, file: metadata.questionFile, sha256: questionHash, bytes: questionStat.size, component: metadata.component, year: metadata.year }),
       Object.freeze({ subject: metadata.subjectCode, file: metadata.markSchemeFile, sha256: markSchemeHash, bytes: markSchemeStat.size, component: metadata.component, year: metadata.year }),
@@ -891,7 +1001,16 @@ export function createAiVerifiedQuestionBankLoader({ artifactRoot, libraryRoot, 
     if (!refresh && cached && cached.artifactSnapshot === artifactSnapshot && cached.sourceSnapshot === sourceSnapshot) return cached.value
 
     const records = paths.map((artifactPath) => readVerifiedCoordinateArtifact(artifactPath, resolvedLibraryRoot)).filter(Boolean)
-    const groups = questionGroupsFromAiArtifacts(records.map((record) => record.artifact), { libraryRoot: resolvedLibraryRoot })
+    const groupSourceSnapshots = []
+    const groups = questionGroupsFromAiArtifactsInternal(records.map((record) => record.artifact), {
+      libraryRoot: resolvedLibraryRoot,
+      verifiedSourceSnapshots: groupSourceSnapshots,
+    })
+    const recordSourceSnapshots = records.flatMap((record) => record.sourceSnapshots)
+    const allVerifiedSnapshots = [...recordSourceSnapshots, ...groupSourceSnapshots]
+    if (allVerifiedSnapshots.some((entry) => fileSnapshot(entry.path) !== entry.snapshot)) {
+      return Object.freeze({ groups: Object.freeze([]), documents: Object.freeze([]) })
+    }
     const documents = [...new Map(records
       .filter((record) => groups.some((group) => group.sourceRef?.paper === record.metadata.questionFile))
       .flatMap((record) => record.documents)
@@ -899,10 +1018,11 @@ export function createAiVerifiedQuestionBankLoader({ artifactRoot, libraryRoot, 
       .values()]
       .sort((left, right) => left.file.localeCompare(right.file))
     const value = Object.freeze({ groups, documents: Object.freeze(documents) })
+    const verifiedSourceSnapshot = recordSourceSnapshots.map((entry) => entry.snapshot).join('|')
     cached = {
       artifactSnapshot,
       sourcePaths: Object.freeze(records.flatMap((record) => record.sourcePaths)),
-      sourceSnapshot: records.flatMap((record) => record.sourcePaths).map(fileSnapshot).join('|'),
+      sourceSnapshot: verifiedSourceSnapshot,
       value,
     }
     return value

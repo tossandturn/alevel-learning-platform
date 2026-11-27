@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "cambridge-9701-paper-identities-audit.v1",
+  "projectionSha256": "1a1d5d0f0869969e9fa221fdc639ba539e653965a57830dd1ce7e0c5d27537e2",
+  "firstYear": 2017,
+  "lastYear": 2025,
+  "records": 726,
+  "questionPapers": 363,
+  "markSchemes": 363,
+  "byYear": {
+    "2017": 78,
+    "2018": 78,
+    "2019": 78,
+    "2020": 78,
+    "2021": 78,
+    "2022": 78,
+    "2023": 78,
+    "2024": 78,
+    "2025": 102
+  }
+}

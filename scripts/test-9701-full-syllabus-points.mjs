@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
 import { routeById } from '../src/data/routeRegistry.js'
 import { CAMBRIDGE_9701_2022_2024_POINT_ROWS } from '../src/data/syllabus/chemistry-9701-2022-2024-outcomes.generated.js'
 import { CAMBRIDGE_9701_2025_2027_POINT_ROWS } from '../src/data/syllabus/chemistry-9701-2025-2027-outcomes.generated.js'
+import { CAMBRIDGE_9701_PAPER_IDENTITIES } from '../src/data/syllabus/chemistry-9701-paper-identities.generated.js'
 import { syllabusTopicsInventory } from '../src/lib/syllabusPractice.js'
 
 const sourceSha256 = '67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55'
@@ -34,6 +37,31 @@ const historicalUnresolvedRefs = [
   '28.4.1(b)',
   '30.1.1(b)',
 ]
+
+const paperIdentitySource = JSON.parse(fs.readFileSync(
+  new URL('../src/data/syllabus/chemistry-9701-paper-identities.source.json', import.meta.url),
+  'utf8',
+))
+assert.equal(paperIdentitySource.schemaVersion, 'cambridge-9701-paper-identities-source.v1')
+assert.equal(paperIdentitySource.projectionSha256, '1a1d5d0f0869969e9fa221fdc639ba539e653965a57830dd1ce7e0c5d27537e2')
+assert.equal(
+  crypto.createHash('sha256').update(JSON.stringify(paperIdentitySource.records)).digest('hex'),
+  paperIdentitySource.projectionSha256,
+)
+assert.deepEqual(CAMBRIDGE_9701_PAPER_IDENTITIES, paperIdentitySource.records)
+assert.equal(CAMBRIDGE_9701_PAPER_IDENTITIES.length, 726)
+assert.equal(new Set(CAMBRIDGE_9701_PAPER_IDENTITIES.map((paper) => paper.file)).size, 726)
+assert.equal(CAMBRIDGE_9701_PAPER_IDENTITIES.filter((paper) => paper.kind === 'qp').length, 363)
+assert.equal(CAMBRIDGE_9701_PAPER_IDENTITIES.filter((paper) => paper.kind === 'ms').length, 363)
+for (const [file, sha256, year, pairKey] of [
+  ['9701_w23_qp_11.pdf', 'afb10439e075d2d787989a0628d10b4e9c532bd2d1e56cb8c59b2429eaad2eaf', 2023, '9701-w23-11'],
+  ['9701_w23_ms_11.pdf', 'a5b56081c5a5882d45457e59f2ee01e7c789d82c1af9edbb0da3d69c1135b95a', 2023, '9701-w23-11'],
+  ['9701_s25_qp_12.pdf', '4310891b9eb2c98c7667e215bc1623c8a8893fe1b3503791198c17f8098326db', 2025, '9701-s25-12'],
+  ['9701_s25_ms_12.pdf', '316a3ba5f3dc05dd6d8c9180beacbc15aa97d614bdae0a29aefbfb72b6fe1ccf', 2025, '9701-s25-12'],
+]) {
+  const paper = CAMBRIDGE_9701_PAPER_IDENTITIES.find((entry) => entry.file === file)
+  assert.deepEqual([paper?.sha256, paper?.year, paper?.pairKey], [sha256, year, pairKey])
+}
 
 assert.equal(CAMBRIDGE_9701_2025_2027_POINT_ROWS.length, 502)
 assert.ok(CAMBRIDGE_9701_2025_2027_POINT_ROWS.every((point) => !Object.hasOwn(point, 'officialText')))

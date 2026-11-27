@@ -31,6 +31,10 @@ const QA_DISABLE_HMR = process.env.NODE_ENV === 'test' && process.env.STEM_QA_DI
 let paperCatalogCache = { path: '', modifiedAtMs: -1, byFile: new Map() }
 const pdfIntegrityCache = new Map()
 
+function pdfFileIdentity(stat) {
+  return [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(':')
+}
+
 function paperCatalogIndex() {
   const root = process.cwd()
   const catalogPath = [
@@ -49,10 +53,11 @@ function paperCatalogIndex() {
   return byFile
 }
 
-async function verifiedPdfChecksum(filePath, expectedSha256) {
-  const stat = await fs.promises.stat(filePath)
+export async function verifiedPdfChecksum(filePath, expectedSha256) {
+  const stat = await fs.promises.stat(filePath, { bigint: true })
+  const identity = pdfFileIdentity(stat)
   const cached = pdfIntegrityCache.get(filePath)
-  if (cached && cached.size === stat.size && cached.modifiedAtMs === stat.mtimeMs && cached.expectedSha256 === expectedSha256) return cached.ok
+  if (cached && cached.identity === identity && cached.expectedSha256 === expectedSha256) return cached.ok
   const hash = await new Promise((resolve, reject) => {
     const stream = fs.createReadStream(filePath)
     const checksum = createHash('sha256')
@@ -60,8 +65,9 @@ async function verifiedPdfChecksum(filePath, expectedSha256) {
     stream.on('error', reject)
     stream.on('end', () => resolve(checksum.digest('hex')))
   })
-  const ok = hash === expectedSha256
-  pdfIntegrityCache.set(filePath, { size: stat.size, modifiedAtMs: stat.mtimeMs, expectedSha256, ok })
+  const finalIdentity = pdfFileIdentity(await fs.promises.stat(filePath, { bigint: true }))
+  const ok = identity === finalIdentity && hash === expectedSha256
+  pdfIntegrityCache.set(filePath, { identity: finalIdentity, expectedSha256, ok })
   return ok
 }
 
