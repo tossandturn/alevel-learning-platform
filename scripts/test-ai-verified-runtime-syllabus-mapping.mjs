@@ -191,7 +191,51 @@ assert.ok(
 )
 const route9701 = routeById('cie-9701-as-chemistry')
 assert.equal(route9701.syllabus.version, '2025-2027')
-assert.ok(route9701.syllabus.topics.every((topic) => !topic.points?.length), 'future-version Chemistry points must not enter the current placeholder route')
+const reviewed9701Points = new Map([
+  ['9701-as-topic-03-bonding', [
+    ['chemistry-9701-2025-3-6-01-a', '3.6.1(a)', 21, 'Describe hydrogen bonding in molecules with N-H and O-H groups, including ammonia and water.'],
+  ]],
+  ['9701-as-topic-04-states-of-matter', [
+    ['chemistry-9701-2025-4-2-01-c', '4.2.1(c)', 22, 'Describe giant molecular lattice structures, including silicon(IV) oxide, graphite and diamond.'],
+    ['chemistry-9701-2025-4-2-02', '4.2.2', 22, 'Describe, interpret and predict how structure and bonding affect physical properties.'],
+  ]],
+  ['9701-as-topic-05-energetics', [
+    ['chemistry-9701-2025-5-1-03-b', '5.1.3(b)', 23, 'Define and use enthalpy-change terms, including standard enthalpy change of combustion.'],
+    ['chemistry-9701-2025-5-2-01', '5.2.1', 23, "Apply Hess's law to construct simple energy cycles."],
+    ['chemistry-9701-2025-5-2-02-a', '5.2.2(a)', 23, 'Use energy cycles to determine enthalpy changes not found by direct experiment.'],
+  ]],
+  ['9701-as-topic-06-electrochemistry', [
+    ['chemistry-9701-2025-6-1-01', '6.1.1', 23, 'Calculate oxidation numbers of elements in compounds and ions.'],
+  ]],
+  ['9701-as-topic-07-equilibria', [
+    ['chemistry-9701-2025-7-1-03', '7.1.3', 24, "Use Le Chatelier's principle to deduce effects of changes in temperature, concentration, pressure or catalyst."],
+    ['chemistry-9701-2025-7-1-05', '7.1.5', 24, 'Use the terms mole fraction and partial pressure.'],
+    ['chemistry-9701-2025-7-1-06', '7.1.6', 24, 'Deduce equilibrium-constant expressions in terms of partial pressures.'],
+    ['chemistry-9701-2025-7-1-08', '7.1.8', 24, 'Calculate quantities present at equilibrium from appropriate data.'],
+  ]],
+  ['9701-as-topic-08-kinetics', [
+    ['chemistry-9701-2025-8-2-01', '8.2.1', 25, 'Define activation energy as the minimum energy required for a collision to be effective.'],
+    ['chemistry-9701-2025-8-2-02', '8.2.2', 25, 'Sketch and use the Boltzmann distribution to explain the significance of activation energy.'],
+    ['chemistry-9701-2025-8-2-03', '8.2.3', 25, 'Explain qualitatively, using the Boltzmann distribution and effective-collision frequency, how temperature affects reaction rate.'],
+  ]],
+])
+for (const topic of route9701.syllabus.topics) {
+  const expected = reviewed9701Points.get(topic.id) || []
+  assert.deepEqual((topic.points || []).map((point) => (
+    [point.id, point.sourceOutcomeRef, point.officialPage, point.officialText]
+  )), expected, `${topic.id} must expose exactly its source-reviewed outcome identity and locator`)
+  assert.ok((topic.points || []).every((point) => (
+    point.topicId === topic.id
+    && point.id.startsWith('chemistry-9701-2025-')
+    && point.syllabusVersion === '2025-2027'
+    && point.sourceSha256 === '67a91420ed0bd0fab64b90003c34acc7e87052ecf0f05618000d61d703912d55'
+    && point.officialUrl === 'https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf'
+    && point.sourceTextKind === 'outcome-summary'
+  )), `${topic.id} reviewed outcomes must remain bound to the pinned official source`)
+}
+assert.equal([...reviewed9701Points.keys()].reduce((sum, topicId) => (
+  sum + route9701.syllabus.topics.find((topic) => topic.id === topicId).points.length
+), 0), 14)
 
 const a2Route = routeById('cie-9702-a2-physics')
 const a2Primary = a2Route.syllabus.topics.find((topic) => topic.id === 'physics-9702-topic-13')
